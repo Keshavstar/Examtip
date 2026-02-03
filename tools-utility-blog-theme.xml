@@ -1,0 +1,1237 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='tools-utility-blog' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
+<meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+<title><data:blog.pageTitle/></title>
+<b:skin><![CDATA[
+/* ===================================
+   CSS RESET & BASE STYLES
+   =================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;line-height:1.6;color:var(--text-primary);background:var(--bg-primary);overflow-x:hidden;transition:background-color 0.3s ease,color 0.3s ease}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit;transition:all 0.3s ease}
+ul,ol{list-style:none}
+button{font-family:inherit;border:none;outline:none;cursor:pointer;background:none}
+input,textarea,select{font-family:inherit;border:none;outline:none}
+
+/* ===================================
+   CSS VARIABLES - LIGHT MODE
+   =================================== */
+:root{
+--primary:#6366f1;
+--primary-dark:#4f46e5;
+--primary-light:#818cf8;
+--secondary:#10b981;
+--accent:#f59e0b;
+--bg-primary:#ffffff;
+--bg-secondary:#f9fafb;
+--bg-tertiary:#f3f4f6;
+--bg-card:#ffffff;
+--text-primary:#111827;
+--text-secondary:#6b7280;
+--text-tertiary:#9ca3af;
+--border:#e5e7eb;
+--border-light:#f3f4f6;
+--shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px rgba(0,0,0,0.06);
+--shadow-md:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -2px rgba(0,0,0,0.05);
+--shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+--gradient-hero:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+--gradient-card:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);
+--max-width:1280px;
+--header-height:70px;
+--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===================================
+   CSS VARIABLES - DARK MODE
+   =================================== */
+body.dark-mode{
+--bg-primary:#0f172a;
+--bg-secondary:#1e293b;
+--bg-tertiary:#334155;
+--bg-card:#1e293b;
+--text-primary:#f1f5f9;
+--text-secondary:#cbd5e1;
+--text-tertiary:#94a3b8;
+--border:#334155;
+--border-light:#1e293b;
+--shadow:0 1px 3px rgba(0,0,0,0.3),0 1px 2px rgba(0,0,0,0.2);
+--shadow-md:0 4px 6px -1px rgba(0,0,0,0.3),0 2px 4px -1px rgba(0,0,0,0.2);
+--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.3),0 4px 6px -2px rgba(0,0,0,0.2);
+--shadow-xl:0 20px 25px -5px rgba(0,0,0,0.3),0 10px 10px -5px rgba(0,0,0,0.2);
+}
+
+/* ===================================
+   TYPOGRAPHY
+   =================================== */
+h1,h2,h3,h4,h5,h6{font-weight:700;line-height:1.3;color:var(--text-primary);margin-bottom:0.5em}
+h1{font-size:clamp(2rem,5vw,3.5rem)}
+h2{font-size:clamp(1.75rem,4vw,2.5rem)}
+h3{font-size:clamp(1.5rem,3vw,2rem)}
+h4{font-size:clamp(1.25rem,2.5vw,1.5rem)}
+h5{font-size:1.125rem}
+h6{font-size:1rem}
+p{margin-bottom:1em;color:var(--text-secondary)}
+.lead{font-size:1.25rem;line-height:1.8;color:var(--text-secondary)}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+.container{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+.section{padding:4rem 0}
+.section-title{text-align:center;margin-bottom:3rem;position:relative}
+.section-title h2{font-size:clamp(1.75rem,4vw,2.5rem);margin-bottom:0.5rem}
+.section-title p{color:var(--text-secondary);font-size:1.125rem}
+.section-title::after{content:'';display:block;width:60px;height:4px;background:var(--gradient-card);margin:1.5rem auto 0;border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0.75rem 1.5rem;border-radius:8px;font-weight:600;font-size:0.9375rem;transition:var(--transition);cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--gradient-card);color:#fff;box-shadow:var(--shadow-md)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-secondary{background:var(--bg-secondary);color:var(--text-primary);border:2px solid var(--border)}
+.btn-secondary:hover{border-color:var(--primary);color:var(--primary)}
+.btn-outline{border:2px solid var(--primary);color:var(--primary);background:transparent}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.card{background:var(--bg-card);border-radius:12px;box-shadow:var(--shadow);transition:var(--transition);overflow:hidden;border:1px solid var(--border)}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.badge{display:inline-block;padding:0.25rem 0.75rem;border-radius:20px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.badge-primary{background:var(--primary-light);color:#fff}
+.badge-secondary{background:var(--secondary);color:#fff}
+.badge-accent{background:var(--accent);color:#fff}
+.grid{display:grid;gap:2rem}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.skeleton{animation:skeleton-loading 1s linear infinite alternate;background:linear-gradient(90deg,var(--bg-secondary) 0%,var(--bg-tertiary) 50%,var(--bg-secondary) 100%);background-size:200% 100%}
+@keyframes skeleton-loading{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.fade-in{animation:fadeIn 0.6s ease-in-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ===================================
+   HEADER & NAVIGATION
+   =================================== */
+.header{background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;height:var(--header-height);box-shadow:var(--shadow)}
+.header-container{display:flex;align-items:center;justify-content:space-between;height:var(--header-height);padding:0 1.5rem;max-width:var(--max-width);margin:0 auto}
+.logo{font-size:1.5rem;font-weight:800;background:var(--gradient-card);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:0.5rem}
+.logo svg{width:32px;height:32px;fill:var(--primary)}
+.nav-menu{display:flex;align-items:center;gap:2rem}
+.nav-menu a{color:var(--text-primary);font-weight:500;position:relative;padding:0.5rem 0}
+.nav-menu a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s ease}
+.nav-menu a:hover::after,.nav-menu a.active::after{width:100%}
+.header-actions{display:flex;align-items:center;gap:1rem}
+.theme-toggle{width:40px;height:40px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);border:2px solid var(--border)}
+.theme-toggle:hover{background:var(--primary);border-color:var(--primary)}
+.theme-toggle:hover svg{fill:#fff}
+.theme-toggle svg{width:20px;height:20px;fill:var(--text-primary);transition:fill 0.3s ease}
+.mobile-toggle{display:none;width:40px;height:40px;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.mobile-toggle span{width:24px;height:2px;background:var(--text-primary);transition:var(--transition);border-radius:2px}
+.mobile-toggle.active span:nth-child(1){transform:rotate(45deg) translateY(7px)}
+.mobile-toggle.active span:nth-child(2){opacity:0}
+.mobile-toggle.active span:nth-child(3){transform:rotate(-45deg) translateY(-7px)}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+.hero{background:var(--gradient-hero);color:#fff;padding:6rem 0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path fill="rgba(255,255,255,0.05)" d="M0,300 Q300,200 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>') no-repeat center bottom;opacity:0.3}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:800px;margin:0 auto}
+.hero h1{color:#fff;margin-bottom:1rem;text-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.hero p{font-size:1.25rem;color:rgba(255,255,255,0.95);margin-bottom:2rem;text-shadow:0 1px 2px rgba(0,0,0,0.1)}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-buttons .btn{padding:1rem 2rem;font-size:1rem}
+.hero-search{max-width:600px;margin:2rem auto 0;position:relative}
+.hero-search input{width:100%;padding:1rem 1.5rem;padding-right:3.5rem;border-radius:50px;border:none;font-size:1rem;background:rgba(255,255,255,0.95);color:var(--text-primary);box-shadow:var(--shadow-lg)}
+.hero-search input::placeholder{color:var(--text-tertiary)}
+.hero-search button{position:absolute;right:0.5rem;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center}
+.hero-search button svg{width:20px;height:20px;fill:#fff}
+.hero-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:4rem}
+.hero-feature{text-align:center;padding:1.5rem;background:rgba(255,255,255,0.1);border-radius:12px;backdrop-filter:blur(10px)}
+.hero-feature-icon{width:48px;height:48px;margin:0 auto 1rem;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.hero-feature-icon svg{width:24px;height:24px;fill:#fff}
+.hero-feature h3{font-size:1.125rem;color:#fff;margin-bottom:0.5rem}
+.hero-feature p{font-size:0.875rem;color:rgba(255,255,255,0.9);margin:0}
+
+/* ===================================
+   FEATURED SLIDER
+   =================================== */
+.featured-slider{position:relative;overflow:hidden;border-radius:16px;box-shadow:var(--shadow-xl)}
+.slider-wrapper{display:flex;transition:transform 0.5s ease-in-out}
+.slide{min-width:100%;position:relative;aspect-ratio:21/9}
+.slide-image{width:100%;height:100%;object-fit:cover}
+.slide-content{position:absolute;bottom:0;left:0;right:0;padding:3rem;background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 100%);color:#fff}
+.slide-content h3{font-size:2rem;color:#fff;margin-bottom:0.5rem}
+.slide-content p{color:rgba(255,255,255,0.9);margin-bottom:1rem}
+.slider-nav{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 1rem;transform:translateY(-50%);pointer-events:none}
+.slider-nav button{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;pointer-events:all;transition:var(--transition)}
+.slider-nav button:hover{background:#fff;transform:scale(1.1)}
+.slider-nav svg{width:24px;height:24px;fill:var(--text-primary)}
+.slider-dots{display:flex;gap:0.5rem;justify-content:center;margin-top:1rem}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:var(--border);cursor:pointer;transition:var(--transition)}
+.slider-dot.active{background:var(--primary);width:24px;border-radius:4px}
+
+/* ===================================
+   TOOL CARDS
+   =================================== */
+.tool-card{display:flex;flex-direction:column;height:100%}
+.tool-card-image{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg-secondary)}
+.tool-card-badge{position:absolute;top:1rem;left:1rem;z-index:1}
+.tool-card-content{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.tool-card-meta{display:flex;gap:1rem;margin-bottom:1rem;font-size:0.875rem;color:var(--text-tertiary)}
+.tool-card-meta span{display:flex;align-items:center;gap:0.25rem}
+.tool-card-title{font-size:1.25rem;margin-bottom:0.75rem;color:var(--text-primary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tool-card-description{color:var(--text-secondary);font-size:0.9375rem;margin-bottom:1.5rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.tool-card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border)}
+.tool-card-labels{display:flex;gap:0.5rem;flex-wrap:wrap;flex:1}
+.tool-card-labels .badge{font-size:0.6875rem;padding:0.25rem 0.5rem}
+.tool-card-action{color:var(--primary);font-weight:600;display:flex;align-items:center;gap:0.25rem;font-size:0.875rem}
+.tool-card-action:hover{gap:0.5rem}
+.tool-card-action svg{width:16px;height:16px;fill:currentColor}
+.tool-card-icon{width:64px;height:64px;margin:0 auto 1rem;background:var(--gradient-card);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md)}
+.tool-card-icon svg{width:32px;height:32px;fill:#fff}
+
+/* ===================================
+   CATEGORIES SECTION
+   =================================== */
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.category-item{text-align:center;padding:2rem 1rem;background:var(--bg-card);border-radius:12px;border:2px solid var(--border);transition:var(--transition);cursor:pointer}
+.category-item:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.category-icon{width:56px;height:56px;margin:0 auto 1rem;background:var(--bg-secondary);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.category-icon svg{width:28px;height:28px;fill:var(--primary)}
+.category-item h4{font-size:1rem;margin-bottom:0.25rem}
+.category-item .count{font-size:0.875rem;color:var(--text-tertiary)}
+
+/* ===================================
+   SIDEBAR
+   =================================== */
+.sidebar{display:flex;flex-direction:column;gap:2rem}
+.sidebar-widget{background:var(--bg-card);padding:1.5rem;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.widget-title{font-size:1.125rem;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:0.5rem}
+.widget-title svg{width:20px;height:20px;fill:var(--primary)}
+.search-box{position:relative}
+.search-box input{width:100%;padding:0.75rem 1rem;padding-right:3rem;border-radius:8px;background:var(--bg-secondary);border:1px solid var(--border);font-size:0.9375rem;color:var(--text-primary)}
+.search-box input:focus{border-color:var(--primary)}
+.search-box button{position:absolute;right:0.5rem;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:6px;background:var(--primary);display:flex;align-items:center;justify-content:center}
+.search-box button svg{width:16px;height:16px;fill:#fff}
+.widget-list{display:flex;flex-direction:column;gap:1rem}
+.widget-list-item{display:flex;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.widget-list-item:last-child{padding-bottom:0;border-bottom:none}
+.widget-list-thumb{width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--bg-secondary);flex-shrink:0}
+.widget-list-content{flex:1;min-width:0}
+.widget-list-title{font-size:0.9375rem;font-weight:600;margin-bottom:0.25rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--text-primary)}
+.widget-list-meta{font-size:0.8125rem;color:var(--text-tertiary)}
+.widget-categories{display:flex;flex-direction:column;gap:0.5rem}
+.widget-category{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1rem;background:var(--bg-secondary);border-radius:8px;transition:var(--transition);cursor:pointer}
+.widget-category:hover{background:var(--primary);color:#fff}
+.widget-category:hover .category-count{color:rgba(255,255,255,0.8)}
+.category-name{font-weight:500}
+.category-count{font-size:0.875rem;color:var(--text-tertiary);font-weight:600}
+
+/* ===================================
+   FOOTER
+   =================================== */
+.footer{background:var(--bg-secondary);border-top:1px solid var(--border);margin-top:4rem}
+.footer-main{padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem}
+.footer-widget h4{font-size:1.125rem;margin-bottom:1.5rem;color:var(--text-primary)}
+.footer-widget p{color:var(--text-secondary);margin-bottom:1rem;line-height:1.8}
+.footer-links{display:flex;flex-direction:column;gap:0.75rem}
+.footer-links a{color:var(--text-secondary);transition:var(--transition);display:flex;align-items:center;gap:0.5rem}
+.footer-links a:hover{color:var(--primary);padding-left:0.5rem}
+.footer-links svg{width:16px;height:16px;fill:currentColor}
+.footer-social{display:flex;gap:1rem;margin-top:1rem}
+.footer-social a{width:40px;height:40px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);transition:var(--transition)}
+.footer-social a:hover{background:var(--primary);border-color:var(--primary);transform:translateY(-3px)}
+.footer-social svg{width:20px;height:20px;fill:var(--text-secondary);transition:fill 0.3s ease}
+.footer-social a:hover svg{fill:#fff}
+.footer-newsletter input{width:100%;padding:0.75rem 1rem;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);margin-bottom:0.75rem}
+.footer-newsletter input:focus{border-color:var(--primary)}
+.footer-newsletter button{width:100%;padding:0.75rem;border-radius:8px;background:var(--gradient-card);color:#fff;font-weight:600}
+.footer-bottom{padding:1.5rem 0;border-top:1px solid var(--border);text-align:center;color:var(--text-secondary);font-size:0.875rem}
+.footer-bottom-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom-links{display:flex;gap:1.5rem}
+.footer-bottom-links a{color:var(--text-secondary)}
+.footer-bottom-links a:hover{color:var(--primary)}
+
+/* ===================================
+   POST PAGE
+   =================================== */
+.post-header{margin-bottom:2rem}
+.post-title{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+.post-meta{display:flex;gap:1.5rem;flex-wrap:wrap;color:var(--text-tertiary);font-size:0.9375rem;margin-bottom:1.5rem}
+.post-meta-item{display:flex;align-items:center;gap:0.5rem}
+.post-meta-item svg{width:16px;height:16px;fill:currentColor}
+.post-featured-image{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:16px;margin-bottom:2rem;box-shadow:var(--shadow-lg)}
+.breadcrumbs{display:flex;align-items:center;gap:0.5rem;margin-bottom:2rem;font-size:0.875rem;color:var(--text-secondary);flex-wrap:wrap}
+.breadcrumbs a{color:var(--text-secondary)}
+.breadcrumbs a:hover{color:var(--primary)}
+.breadcrumbs svg{width:12px;height:12px;fill:var(--text-tertiary)}
+.post-content{font-size:1.0625rem;line-height:1.8;color:var(--text-secondary)}
+.post-content h2,.post-content h3,.post-content h4{color:var(--text-primary);margin-top:2rem;margin-bottom:1rem}
+.post-content h2{font-size:1.875rem;padding-top:1rem;border-top:2px solid var(--border)}
+.post-content h3{font-size:1.5rem}
+.post-content h4{font-size:1.25rem}
+.post-content p{margin-bottom:1.5rem}
+.post-content ul,.post-content ol{margin:1.5rem 0;padding-left:2rem}
+.post-content li{margin-bottom:0.75rem}
+.post-content ul li{list-style:disc}
+.post-content ol li{list-style:decimal}
+.post-content a{color:var(--primary);font-weight:500;border-bottom:1px solid var(--primary)}
+.post-content a:hover{color:var(--primary-dark)}
+.post-content blockquote{margin:2rem 0;padding:1.5rem;background:var(--bg-secondary);border-left:4px solid var(--primary);border-radius:0 8px 8px 0;font-style:italic}
+.post-content img{margin:2rem auto;border-radius:12px;box-shadow:var(--shadow-md)}
+.post-content pre{background:var(--bg-secondary);padding:1.5rem;border-radius:8px;overflow-x:auto;margin:2rem 0;border:1px solid var(--border)}
+.post-content code{font-family:'Fira Code',monospace;font-size:0.9em;background:var(--bg-secondary);padding:0.25rem 0.5rem;border-radius:4px}
+.post-content pre code{padding:0;background:none}
+.reading-progress{position:fixed;top:var(--header-height);left:0;right:0;height:3px;background:var(--bg-secondary);z-index:999}
+.reading-progress-bar{height:100%;background:var(--gradient-card);transition:width 0.1s ease}
+.table-of-contents{background:var(--bg-secondary);padding:1.5rem;border-radius:12px;margin-bottom:2rem;border:1px solid var(--border)}
+.table-of-contents h3{font-size:1.125rem;margin-bottom:1rem;color:var(--text-primary)}
+.toc-list{display:flex;flex-direction:column;gap:0.5rem}
+.toc-list a{color:var(--text-secondary);padding:0.5rem;border-radius:6px;transition:var(--transition);display:block}
+.toc-list a:hover{background:var(--bg-card);color:var(--primary)}
+.share-buttons{display:flex;gap:1rem;padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:2rem 0}
+.share-button{display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;border-radius:8px;font-weight:600;font-size:0.875rem;transition:var(--transition)}
+.share-facebook{background:#1877f2;color:#fff}
+.share-twitter{background:#1da1f2;color:#fff}
+.share-linkedin{background:#0077b5;color:#fff}
+.share-whatsapp{background:#25d366;color:#fff}
+.share-button:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.share-button svg{width:18px;height:18px;fill:currentColor}
+.related-tools{margin-top:4rem;padding-top:3rem;border-top:2px solid var(--border)}
+.related-tools h3{font-size:1.75rem;margin-bottom:2rem}
+.newsletter-box{background:var(--gradient-card);padding:3rem;border-radius:16px;text-align:center;color:#fff;margin:3rem 0;box-shadow:var(--shadow-lg)}
+.newsletter-box h3{color:#fff;font-size:1.75rem;margin-bottom:1rem}
+.newsletter-box p{color:rgba(255,255,255,0.9);margin-bottom:2rem}
+.newsletter-form{max-width:500px;margin:0 auto;display:flex;gap:1rem;flex-wrap:wrap}
+.newsletter-form input{flex:1;min-width:250px;padding:1rem 1.5rem;border-radius:50px;border:none;font-size:1rem}
+.newsletter-form button{padding:1rem 2rem;border-radius:50px;background:#fff;color:var(--primary);font-weight:700;transition:var(--transition)}
+.newsletter-form button:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.post-author{display:flex;gap:1.5rem;padding:2rem;background:var(--bg-secondary);border-radius:12px;margin:3rem 0;border:1px solid var(--border)}
+.author-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--border)}
+.author-info h4{font-size:1.25rem;margin-bottom:0.5rem}
+.author-bio{color:var(--text-secondary);margin-bottom:1rem}
+.author-social{display:flex;gap:0.75rem}
+.author-social a{width:32px;height:32px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.author-social a:hover{background:var(--primary);border-color:var(--primary)}
+.author-social svg{width:16px;height:16px;fill:var(--text-secondary)}
+.author-social a:hover svg{fill:#fff}
+
+/* ===================================
+   PAGINATION
+   =================================== */
+.pagination{display:flex;justify-content:center;align-items:center;gap:0.5rem;margin:4rem 0 2rem;flex-wrap:wrap}
+.pagination a,.pagination span{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-weight:600;transition:var(--transition)}
+.pagination a:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pagination .current{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pagination .prev,.pagination .next{width:auto;padding:0 1rem;gap:0.5rem}
+.pagination svg{width:16px;height:16px;fill:currentColor}
+.load-more{text-align:center;margin:3rem 0}
+.load-more button{padding:1rem 3rem;background:var(--bg-secondary);border:2px solid var(--border);border-radius:50px;font-weight:600;color:var(--text-primary);transition:var(--transition)}
+.load-more button:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+
+/* ===================================
+   BACK TO TOP BUTTON
+   =================================== */
+.back-to-top{position:fixed;bottom:2rem;right:2rem;width:50px;height:50px;border-radius:50%;background:var(--gradient-card);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:var(--transition);box-shadow:var(--shadow-lg);z-index:999}
+.back-to-top.visible{opacity:1;visibility:visible}
+.back-to-top:hover{transform:translateY(-5px);box-shadow:var(--shadow-xl)}
+.back-to-top svg{width:24px;height:24px;fill:#fff}
+
+/* ===================================
+   404 ERROR PAGE
+   =================================== */
+.error-page{text-align:center;padding:6rem 0;min-height:60vh;display:flex;align-items:center;justify-content:center}
+.error-content h1{font-size:8rem;background:var(--gradient-card);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;line-height:1}
+.error-content h2{font-size:2rem;margin-bottom:1rem}
+.error-content p{font-size:1.125rem;color:var(--text-secondary);margin-bottom:2rem}
+.error-illustration{width:300px;height:300px;margin:0 auto 2rem;opacity:0.5}
+
+/* ===================================
+   LAYOUT
+   =================================== */
+.main-wrapper{min-height:calc(100vh - var(--header-height));padding-top:2rem}
+.content-wrapper{display:grid;grid-template-columns:1fr 320px;gap:3rem;margin-top:2rem}
+.main-content{min-width:0}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width:1024px){
+.content-wrapper{grid-template-columns:1fr}
+.sidebar{display:none}
+}
+@media (max-width:768px){
+.nav-menu{position:fixed;top:var(--header-height);left:-100%;width:100%;height:calc(100vh - var(--header-height));background:var(--bg-card);flex-direction:column;padding:2rem;gap:1rem;transition:left 0.3s ease;border-right:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.nav-menu.active{left:0}
+.mobile-toggle{display:flex}
+.hero{padding:4rem 0}
+.hero h1{font-size:2rem}
+.hero p{font-size:1rem}
+.hero-buttons{flex-direction:column}
+.hero-buttons .btn{width:100%}
+.hero-features{grid-template-columns:1fr}
+.section{padding:2rem 0}
+.grid{gap:1.5rem}
+.footer-grid{grid-template-columns:1fr;gap:2rem}
+.footer-bottom-content{flex-direction:column;text-align:center}
+.post-featured-image{aspect-ratio:16/9}
+.slide{aspect-ratio:16/9}
+.share-buttons{flex-wrap:wrap}
+.newsletter-form{flex-direction:column}
+.newsletter-form input{min-width:100%}
+.categories-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.back-to-top{bottom:1rem;right:1rem;width:45px;height:45px}
+}
+@media (max-width:480px){
+.container{padding:0 1rem}
+.header-container{padding:0 1rem}
+.tool-card-content{padding:1rem}
+.post-content{font-size:1rem}
+.newsletter-box{padding:2rem 1.5rem}
+}
+
+/* ===================================
+   ANIMATIONS & TRANSITIONS
+   =================================== */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.animate-float{animation:float 3s ease-in-out infinite}
+.animate-pulse{animation:pulse 2s ease-in-out infinite}
+
+/* ===================================
+   COPY TO CLIPBOARD
+   =================================== */
+.copy-code-btn{position:absolute;top:0.5rem;right:0.5rem;padding:0.5rem 1rem;background:var(--primary);color:#fff;border-radius:6px;font-size:0.75rem;font-weight:600;cursor:pointer;opacity:0;transition:opacity 0.3s ease}
+pre:hover .copy-code-btn{opacity:1}
+.copy-code-btn:hover{background:var(--primary-dark)}
+.copy-code-btn.copied{background:var(--secondary)}
+
+/* ===================================
+   DARK MODE SPECIFIC ADJUSTMENTS
+   =================================== */
+body.dark-mode .hero{background:linear-gradient(135deg,#4338ca 0%,#5b21b6 100%)}
+body.dark-mode .hero::before{opacity:0.2}
+body.dark-mode .post-content code{background:var(--bg-tertiary)}
+body.dark-mode .post-content pre{background:var(--bg-tertiary)}
+body.dark-mode .newsletter-box{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%)}
+]]></b:skin>
+
+<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+<link href='https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;display=swap' rel='stylesheet'/>
+
+<b:if cond='data:view.isHomepage'>
+<script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "<data:blog.title/>",
+  "url": "<data:blog.homepageUrl/>",
+  "description": "<data:blog.metaDescription/>",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "<data:blog.homepageUrl/>search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</b:if>
+
+<b:if cond='data:view.isPost'>
+<script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "<data:post.title/>",
+  "description": "<data:post.snippet/>",
+  "image": "<data:post.featuredImage/>",
+  "datePublished": "<data:post.date.iso8601/>",
+  "dateModified": "<data:post.lastUpdated.iso8601/>",
+  "author": {
+    "@type": "Person",
+    "name": "<data:post.author.name/>"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "<data:blog.title/>",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "<data:blog.homepageUrl/>favicon.ico"
+    }
+  }
+}
+</script>
+</b:if>
+
+<meta expr:content='data:blog.metaDescription' name='description'/>
+<meta expr:content='data:blog.title' property='og:site_name'/>
+<b:if cond='data:view.isPost'>
+<meta expr:content='data:post.title' property='og:title'/>
+<meta expr:content='data:post.snippet' property='og:description'/>
+<meta expr:content='data:post.featuredImage' property='og:image'/>
+<meta content='article' property='og:type'/>
+<b:else/>
+<meta expr:content='data:blog.title' property='og:title'/>
+<meta expr:content='data:blog.metaDescription' property='og:description'/>
+<meta content='website' property='og:type'/>
+</b:if>
+<meta content='summary_large_image' name='twitter:card'/>
+</head>
+
+<body>
+<div class='reading-progress' id='readingProgress'>
+<div class='reading-progress-bar' id='progressBar'></div>
+</div>
+
+<!-- Header -->
+<header class='header'>
+<div class='header-container'>
+<a class='logo' expr:href='data:blog.homepageUrl'>
+<svg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l8 3.6v7.22c0 4.64-3.2 9.02-8 10.18-4.8-1.16-8-5.54-8-10.18V7.78l8-3.6z'/>
+</svg>
+<span><data:blog.title/></span>
+</a>
+<b:section class='nav-menu' id='nav-menu' maxwidgets='1'>
+<b:widget id='HTML1' locked='false' title='Navigation Menu' type='HTML' version='2'>
+<b:includable id='main'>
+<a href='/'>Home</a>
+<a href='/search/label/Popular'>Popular Tools</a>
+<a href='/search/label/New'>New Tools</a>
+<a href='/p/about.html'>About</a>
+<a href='/p/contact.html'>Contact</a>
+</b:includable>
+</b:widget>
+</b:section>
+<div class='header-actions'>
+<button aria-label='Toggle theme' class='theme-toggle' id='themeToggle'>
+<svg class='sun-icon' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 18a6 6 0 100-12 6 6 0 000 12zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z'/>
+</svg>
+<svg class='moon-icon' fill='currentColor' style='display:none' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z'/>
+</svg>
+</button>
+<div class='mobile-toggle' id='mobileToggle'>
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Main Content -->
+<div class='main-wrapper'>
+<b:if cond='data:view.isHomepage'>
+<!-- Hero Section -->
+<section class='hero'>
+<div class='container'>
+<div class='hero-content fade-in'>
+<h1>Discover Amazing Tools for Every Need</h1>
+<p class='lead'>Professional utility tools to boost your productivity and creativity. All free, all powerful, all in one place.</p>
+<div class='hero-buttons'>
+<a class='btn btn-primary' href='#tools'>Explore Tools</a>
+<a class='btn btn-outline' href='#categories' style='background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.5)'>Browse Categories</a>
+</div>
+<div class='hero-search'>
+<input aria-label='Search tools' placeholder='Search for tools...' type='text'/>
+<button aria-label='Search'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/>
+</svg>
+</button>
+</div>
+<div class='hero-features'>
+<div class='hero-feature'>
+<div class='hero-feature-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z'/>
+</svg>
+</div>
+<h3>Daily Updates</h3>
+<p>New tools added regularly</p>
+</div>
+<div class='hero-feature'>
+<div class='hero-feature-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-10-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/>
+</svg>
+</div>
+<h3>100% Free</h3>
+<p>All tools completely free</p>
+</div>
+<div class='hero-feature'>
+<div class='hero-feature-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z'/>
+</svg>
+</div>
+<h3>Mobile Ready</h3>
+<p>Works on all devices</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Featured Tools Section -->
+<section class='section' id='tools'>
+<div class='container'>
+<div class='section-title'>
+<h2>Featured Tools</h2>
+<p>Handpicked tools to supercharge your workflow</p>
+</div>
+<b:section class='featured-tools' id='featured-tools' maxwidgets='1' showaddelement='yes'>
+<b:widget id='Blog1' locked='false' title='Blog Posts' type='Blog' version='2'>
+<b:includable id='main' var='this'>
+<div class='grid grid-3'>
+<b:loop values='data:posts' var='post'>
+<b:if cond='data:post.labels any (l =&gt; l.name == &quot;Featured&quot;)'>
+<article class='card tool-card fade-in'>
+<b:if cond='data:post.featuredImage'>
+<img alt='' class='tool-card-image' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+</b:if>
+<div class='tool-card-content'>
+<div class='tool-card-icon animate-float'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/>
+</svg>
+</div>
+<h3 class='tool-card-title'>
+<a expr:href='data:post.url'><data:post.title/></a>
+</h3>
+<p class='tool-card-description'><data:post.snippet/></p>
+<div class='tool-card-footer'>
+<div class='tool-card-labels'>
+<b:loop values='data:post.labels' var='label'>
+<span class='badge badge-primary'><data:label.name/></span>
+</b:loop>
+</div>
+<a class='tool-card-action' expr:href='data:post.url'>
+<span>Open Tool</span>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/>
+</svg>
+</a>
+</div>
+</div>
+</article>
+</b:if>
+</b:loop>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+</section>
+
+<!-- Latest Tools Section -->
+<section class='section'>
+<div class='container'>
+<div class='section-title'>
+<h2>Latest Tools</h2>
+<p>Recently added tools you shouldn&#8217;t miss</p>
+</div>
+<div class='content-wrapper'>
+<div class='main-content'>
+<b:section class='latest-tools' id='latest-tools' maxwidgets='1' showaddelement='yes'>
+<b:widget id='Blog2' locked='false' title='Latest Posts' type='Blog' version='2'>
+<b:includable id='main' var='this'>
+<div class='grid grid-3'>
+<b:loop values='data:posts' var='post'>
+<article class='card tool-card fade-in'>
+<b:if cond='data:post.featuredImage'>
+<img alt='' class='tool-card-image' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+</b:if>
+<div class='tool-card-content'>
+<div class='tool-card-meta'>
+<span>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/>
+</svg>
+<data:post.date/>
+</span>
+</div>
+<h3 class='tool-card-title'>
+<a expr:href='data:post.url'><data:post.title/></a>
+</h3>
+<p class='tool-card-description'><data:post.snippet/></p>
+<div class='tool-card-footer'>
+<div class='tool-card-labels'>
+<b:loop values='data:post.labels' var='label'>
+<span class='badge badge-primary'><data:label.name/></span>
+</b:loop>
+</div>
+<a class='tool-card-action' expr:href='data:post.url'>
+<span>View Details</span>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/>
+</svg>
+</a>
+</div>
+</div>
+</article>
+</b:loop>
+</div>
+<div class='pagination'>
+<b:include name='pagination'/>
+</div>
+</b:includable>
+<b:includable id='pagination'>
+<b:if cond='data:newerPageUrl'>
+<a class='prev' expr:href='data:newerPageUrl'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/>
+</svg>
+<span>Previous</span>
+</a>
+</b:if>
+<b:if cond='data:olderPageUrl'>
+<a class='next' expr:href='data:olderPageUrl'>
+<span>Next</span>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/>
+</svg>
+</a>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+<aside class='sidebar'>
+<b:section class='sidebar-section' id='sidebar' maxwidgets='10' showaddelement='yes'>
+<b:widget id='HTML2' locked='false' title='Search' type='HTML' version='2'>
+<b:includable id='main'>
+<div class='sidebar-widget'>
+<h3 class='widget-title'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/>
+</svg>
+Search Tools
+</h3>
+<div class='search-box'>
+<input aria-label='Search' placeholder='Search...' type='text'/>
+<button aria-label='Search'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/>
+</svg>
+</button>
+</div>
+</div>
+</b:includable>
+</b:widget>
+<b:widget id='PopularPosts1' locked='false' title='Popular Tools' type='PopularPosts' version='2'>
+<b:includable id='main' var='this'>
+<div class='sidebar-widget'>
+<h3 class='widget-title'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z'/>
+</svg>
+Popular Tools
+</h3>
+<div class='widget-list'>
+<b:loop values='data:posts' var='post'>
+<div class='widget-list-item'>
+<b:if cond='data:post.featuredImage'>
+<img class='widget-list-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+</b:if>
+<div class='widget-list-content'>
+<a class='widget-list-title' expr:href='data:post.url'><data:post.title/></a>
+<div class='widget-list-meta'><data:post.date/></div>
+</div>
+</div>
+</b:loop>
+</div>
+</div>
+</b:includable>
+</b:widget>
+<b:widget id='Label1' locked='false' title='Categories' type='Label' version='2'>
+<b:includable id='main' var='this'>
+<div class='sidebar-widget'>
+<h3 class='widget-title'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z'/>
+</svg>
+Categories
+</h3>
+<div class='widget-categories'>
+<b:loop values='data:labels' var='label'>
+<a class='widget-category' expr:href='data:label.url'>
+<span class='category-name'><data:label.name/></span>
+<span class='category-count'><data:label.count/></span>
+</a>
+</b:loop>
+</div>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- Categories Section -->
+<section class='section' id='categories' style='background:var(--bg-secondary)'>
+<div class='container'>
+<div class='section-title'>
+<h2>Browse by Category</h2>
+<p>Find the perfect tool for your needs</p>
+</div>
+<b:section class='categories-section' id='categories-section' maxwidgets='1' showaddelement='yes'>
+<b:widget id='HTML3' locked='false' title='Categories Grid' type='HTML' version='2'>
+<b:includable id='main'>
+<div class='categories-grid'>
+<a class='category-item' href='/search/label/Text'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M5 4v3h5.5v12h3V7H19V4z'/>
+</svg>
+</div>
+<h4>Text Tools</h4>
+<span class='count'>25 tools</span>
+</a>
+<a class='category-item' href='/search/label/Image'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/>
+</svg>
+</div>
+<h4>Image Tools</h4>
+<span class='count'>18 tools</span>
+</a>
+<a class='category-item' href='/search/label/Code'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/>
+</svg>
+</div>
+<h4>Code Tools</h4>
+<span class='count'>32 tools</span>
+</a>
+<a class='category-item' href='/search/label/Converter'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z'/>
+</svg>
+</div>
+<h4>Converters</h4>
+<span class='count'>28 tools</span>
+</a>
+<a class='category-item' href='/search/label/Calculator'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z'/>
+</svg>
+</div>
+<h4>Calculators</h4>
+<span class='count'>22 tools</span>
+</a>
+<a class='category-item' href='/search/label/Generator'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37l-1.34-1.34a.9959.9959 0 00-1.41 0L9 12.25 11.75 15l8.96-8.96c.39-.39.39-1.02 0-1.41z'/>
+</svg>
+</div>
+<h4>Generators</h4>
+<span class='count'>30 tools</span>
+</a>
+<a class='category-item' href='/search/label/Utility'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z'/>
+</svg>
+</div>
+<h4>Utilities</h4>
+<span class='count'>35 tools</span>
+</a>
+<a class='category-item' href='/search/label/SEO'>
+<div class='category-icon'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/>
+</svg>
+</div>
+<h4>SEO Tools</h4>
+<span class='count'>20 tools</span>
+</a>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+</div>
+</section>
+</b:if>
+
+<!-- Single Post Page -->
+<b:if cond='data:view.isPost'>
+<div class='container'>
+<div class='content-wrapper'>
+<article class='main-content'>
+<b:loop values='data:posts' var='post'>
+<nav class='breadcrumbs' aria-label='Breadcrumb'>
+<a expr:href='data:blog.homepageUrl'>Home</a>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/>
+</svg>
+<b:if cond='data:post.labels'>
+<b:loop values='data:post.labels' var='label'>
+<a expr:href='data:label.url'><data:label.name/></a>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/>
+</svg>
+</b:loop>
+</b:if>
+<span><data:post.title/></span>
+</nav>
+<header class='post-header'>
+<h1 class='post-title'><data:post.title/></h1>
+<div class='post-meta'>
+<span class='post-meta-item'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/>
+</svg>
+<data:post.author.name/>
+</span>
+<span class='post-meta-item'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/>
+</svg>
+<data:post.date/>
+</span>
+<b:if cond='data:post.labels'>
+<span class='post-meta-item'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'/>
+</svg>
+<b:loop values='data:post.labels' var='label'>
+<data:label.name/><b:if cond='not data:label.isLast'>, </b:if>
+</b:loop>
+</span>
+</b:if>
+</div>
+</header>
+<b:if cond='data:post.featuredImage'>
+<img alt='' class='post-featured-image' expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+</b:if>
+<div class='share-buttons'>
+<a class='share-button share-facebook' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/>
+</svg>
+Share
+</a>
+<a class='share-button share-twitter' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url + &quot;&amp;text=&quot; + data:post.title' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z'/>
+</svg>
+Tweet
+</a>
+<a class='share-button share-linkedin' expr:href='&quot;https://www.linkedin.com/shareArticle?mini=true&amp;url=&quot; + data:post.url' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'/>
+</svg>
+Share
+</a>
+<a class='share-button share-whatsapp' expr:href='&quot;https://api.whatsapp.com/send?text=&quot; + data:post.title + &quot; &quot; + data:post.url' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'/>
+</svg>
+Send
+</a>
+</div>
+<div class='post-content'>
+<data:post.body/>
+</div>
+<div class='post-author'>
+<img alt='' class='author-avatar' expr:alt='data:post.author.name' src='https://www.blogger.com/img/blogger_logo_round_35.png'/>
+<div class='author-info'>
+<h4><data:post.author.name/></h4>
+<p class='author-bio'>Content creator and tool enthusiast passionate about sharing helpful resources.</p>
+<div class='author-social'>
+<a aria-label='Twitter' href='#' rel='nofollow'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z'/>
+</svg>
+</a>
+<a aria-label='LinkedIn' href='#' rel='nofollow'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'/>
+</svg>
+</a>
+<a aria-label='GitHub' href='#' rel='nofollow'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</b:loop>
+<b:section class='related-section' id='related-tools-section' maxwidgets='1'>
+<b:widget id='Blog3' locked='false' title='Related Tools' type='Blog' version='2'>
+<b:includable id='main' var='this'>
+<div class='related-tools'>
+<h3>Related Tools You Might Like</h3>
+<div class='grid grid-3'>
+<b:loop values='data:posts' var='post'>
+<article class='card tool-card'>
+<b:if cond='data:post.featuredImage'>
+<img alt='' class='tool-card-image' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+</b:if>
+<div class='tool-card-content'>
+<h3 class='tool-card-title'>
+<a expr:href='data:post.url'><data:post.title/></a>
+</h3>
+<p class='tool-card-description'><data:post.snippet/></p>
+<div class='tool-card-footer'>
+<div class='tool-card-labels'>
+<b:loop values='data:post.labels' var='label'>
+<span class='badge badge-primary'><data:label.name/></span>
+</b:loop>
+</div>
+<a class='tool-card-action' expr:href='data:post.url'>
+<span>Try It</span>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/>
+</svg>
+</a>
+</div>
+</div>
+</article>
+</b:loop>
+</div>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+<div class='newsletter-box'>
+<h3>Get Tool Updates</h3>
+<p>Subscribe to receive notifications about new tools and updates</p>
+<form class='newsletter-form'>
+<input aria-label='Email address' placeholder='Enter your email address' required='' type='email'/>
+<button type='submit'>Subscribe Now</button>
+</form>
+</div>
+</article>
+<aside class='sidebar'>
+<b:section class='sidebar-section-post' id='sidebar-post' maxwidgets='10' showaddelement='yes'>
+<b:widget id='HTML4' locked='false' title='Quick Info' type='HTML' version='2'>
+<b:includable id='main'>
+<div class='sidebar-widget'>
+<h3 class='widget-title'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/>
+</svg>
+Quick Info
+</h3>
+<div style='padding:1rem 0'>
+<p style='margin-bottom:1rem;color:var(--text-secondary)'>This tool helps you accomplish tasks quickly and efficiently.</p>
+<div style='display:flex;flex-direction:column;gap:0.75rem'>
+<div style='display:flex;justify-content:space-between;padding:0.75rem;background:var(--bg-secondary);border-radius:8px'>
+<span style='font-weight:600;color:var(--text-primary)'>Category:</span>
+<span style='color:var(--text-secondary)'>Utility</span>
+</div>
+<div style='display:flex;justify-content:space-between;padding:0.75rem;background:var(--bg-secondary);border-radius:8px'>
+<span style='font-weight:600;color:var(--text-primary)'>Difficulty:</span>
+<span style='color:var(--text-secondary)'>Easy</span>
+</div>
+<div style='display:flex;justify-content:space-between;padding:0.75rem;background:var(--bg-secondary);border-radius:8px'>
+<span style='font-weight:600;color:var(--text-primary)'>Cost:</span>
+<span style='color:var(--secondary);font-weight:600'>Free</span>
+</div>
+</div>
+</div>
+</div>
+</b:includable>
+</b:widget>
+<b:widget id='PopularPosts2' locked='false' title='Trending Tools' type='PopularPosts' version='2'>
+<b:includable id='main' var='this'>
+<div class='sidebar-widget'>
+<h3 class='widget-title'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z'/>
+</svg>
+Trending Tools
+</h3>
+<div class='widget-list'>
+<b:loop values='data:posts' var='post'>
+<div class='widget-list-item'>
+<b:if cond='data:post.featuredImage'>
+<img class='widget-list-thumb' expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+</b:if>
+<div class='widget-list-content'>
+<a class='widget-list-title' expr:href='data:post.url'><data:post.title/></a>
+<div class='widget-list-meta'><data:post.date/></div>
+</div>
+</div>
+</b:loop>
+</div>
+</div>
+</b:includable>
+</b:widget>
+</b:section>
+</aside>
+</div>
+</div>
+</b:if>
+
+<!-- 404 Error Page -->
+<b:if cond='data:view.isError'>
+<div class='error-page'>
+<div class='error-content'>
+<h1>404</h1>
+<h2>Tool Not Found</h2>
+<p>Sorry, the tool you&#8217;re looking for doesn&#8217;t exist or has been moved.</p>
+<a class='btn btn-primary' expr:href='data:blog.homepageUrl'>Back to Home</a>
+</div>
+</div>
+</b:if>
+</div>
+
+<!-- Footer -->
+<footer class='footer'>
+<div class='footer-main'>
+<div class='container'>
+<div class='footer-grid'>
+<div class='footer-widget'>
+<h4><data:blog.title/></h4>
+<p>Your one-stop destination for powerful utility tools. We provide free, easy-to-use tools to enhance your productivity and creativity.</p>
+<div class='footer-social'>
+<a aria-label='Facebook' href='#' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/>
+</svg>
+</a>
+<a aria-label='Twitter' href='#' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z'/>
+</svg>
+</a>
+<a aria-label='LinkedIn' href='#' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'/>
+</svg>
+</a>
+<a aria-label='Instagram' href='#' rel='nofollow noopener' target='_blank'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z'/>
+</svg>
+</a>
+</div>
+</div>
+<div class='footer-widget'>
+<h4>Quick Links</h4>
+<div class='footer-links'>
+<a href='/'>Home</a>
+<a href='/search/label/Popular'>Popular Tools</a>
+<a href='/search/label/New'>New Tools</a>
+<a href='/p/about.html'>About Us</a>
+<a href='/p/contact.html'>Contact</a>
+</div>
+</div>
+<div class='footer-widget'>
+<h4>Categories</h4>
+<div class='footer-links'>
+<a href='/search/label/Text'>Text Tools</a>
+<a href='/search/label/Image'>Image Tools</a>
+<a href='/search/label/Code'>Code Tools</a>
+<a href='/search/label/Converter'>Converters</a>
+<a href='/search/label/Calculator'>Calculators</a>
+</div>
+</div>
+<div class='footer-widget'>
+<h4>Newsletter</h4>
+<p>Subscribe to get updates on new tools and features.</p>
+<form class='footer-newsletter'>
+<input aria-label='Email' placeholder='Your email address' type='email'/>
+<button type='submit'>Subscribe</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class='footer-bottom'>
+<div class='container'>
+<div class='footer-bottom-content'>
+<p>&#169; 2024 <data:blog.title/>. All rights reserved.</p>
+<div class='footer-bottom-links'>
+<a href='/p/privacy-policy.html'>Privacy Policy</a>
+<a href='/p/terms-of-service.html'>Terms of Service</a>
+<a href='/p/disclaimer.html'>Disclaimer</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Back to Top Button -->
+<button aria-label='Back to top' class='back-to-top' id='backToTop'>
+<svg fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z'/>
+</svg>
+</button>
+
+<script><![CDATA[
+// Theme Toggle
+const themeToggle=document.getElementById('themeToggle');const sunIcon=document.querySelector('.sun-icon');const moonIcon=document.querySelector('.moon-icon');const savedTheme=localStorage.getItem('theme')||'light';if(savedTheme==='dark'){document.body.classList.add('dark-mode');sunIcon.style.display='none';moonIcon.style.display='block'}themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark-mode');const isDark=document.body.classList.contains('dark-mode');localStorage.setItem('theme',isDark?'dark':'light');if(isDark){sunIcon.style.display='none';moonIcon.style.display='block'}else{sunIcon.style.display='block';moonIcon.style.display='none'}});
+
+// Mobile Menu Toggle
+const mobileToggle=document.getElementById('mobileToggle');const navMenu=document.querySelector('.nav-menu');mobileToggle.addEventListener('click',()=>{mobileToggle.classList.toggle('active');navMenu.classList.toggle('active')});document.addEventListener('click',(e)=>{if(!e.target.closest('.header-container')){mobileToggle.classList.remove('active');navMenu.classList.remove('active')}});
+
+// Reading Progress Bar
+const progressBar=document.getElementById('progressBar');const readingProgress=document.getElementById('readingProgress');if(progressBar&&window.location.pathname!=='/'&&!window.location.pathname.includes('/search')){window.addEventListener('scroll',()=>{const windowHeight=window.innerHeight;const documentHeight=document.documentElement.scrollHeight-windowHeight;const scrolled=window.scrollY;const progress=(scrolled/documentHeight)*100;progressBar.style.width=progress+'%'})}else if(readingProgress){readingProgress.style.display='none'}
+
+// Back to Top Button
+const backToTop=document.getElementById('backToTop');window.addEventListener('scroll',()=>{if(window.scrollY>300){backToTop.classList.add('visible')}else{backToTop.classList.remove('visible')}});backToTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'})});
+
+// Search Functionality
+const searchInputs=document.querySelectorAll('input[type="text"]');searchInputs.forEach(input=>{if(input.placeholder.toLowerCase().includes('search')){const searchForm=input.closest('form')||input.parentElement;const searchBtn=searchForm.querySelector('button');if(searchBtn){searchBtn.addEventListener('click',(e)=>{e.preventDefault();const query=input.value.trim();if(query){window.location.href='/search?q='+encodeURIComponent(query)}})};input.addEventListener('keypress',(e)=>{if(e.key==='Enter'){e.preventDefault();const query=input.value.trim();if(query){window.location.href='/search?q='+encodeURIComponent(query)}}})}});
+
+// Newsletter Forms
+const newsletterForms=document.querySelectorAll('.newsletter-form,.footer-newsletter');newsletterForms.forEach(form=>{form.addEventListener('submit',(e)=>{e.preventDefault();const emailInput=form.querySelector('input[type="email"]');const email=emailInput.value.trim();if(email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Thank you for subscribing! You will receive updates soon.');emailInput.value=''}else{alert('Please enter a valid email address.')}})});
+
+// Smooth Scroll for Anchor Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{anchor.addEventListener('click',function(e){const href=this.getAttribute('href');if(href!=='#'&&href!==''){e.preventDefault();const target=document.querySelector(href);if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}}})});
+
+// Lazy Loading Images
+if('IntersectionObserver'in window){const imageObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){const img=entry.target;if(img.dataset.src){img.src=img.dataset.src;img.removeAttribute('data-src')}observer.unobserve(img)}})});document.querySelectorAll('img[data-src]').forEach(img=>imageObserver.observe(img))}
+
+// Copy Code Functionality
+document.querySelectorAll('pre').forEach(pre=>{if(!pre.querySelector('.copy-code-btn')){const button=document.createElement('button');button.className='copy-code-btn';button.textContent='Copy';button.addEventListener('click',()=>{const code=pre.querySelector('code')||pre;const text=code.textContent;navigator.clipboard.writeText(text).then(()=>{button.textContent='Copied!';button.classList.add('copied');setTimeout(()=>{button.textContent='Copy';button.classList.remove('copied')},2000)})});pre.style.position='relative';pre.appendChild(button)}});
+
+// Auto-hide mobile menu on link click
+document.querySelectorAll('.nav-menu a').forEach(link=>{link.addEventListener('click',()=>{mobileToggle.classList.remove('active');navMenu.classList.remove('active')})});
+
+// Add animation class on scroll
+const observerOptions={threshold:0.1,rootMargin:'0px 0px -50px 0px'};const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('fade-in')}})},observerOptions);document.querySelectorAll('.tool-card,.category-item,.hero-feature').forEach(el=>observer.observe(el));
+
+// Featured Slider (if needed)
+const sliderWrapper=document.querySelector('.slider-wrapper');if(sliderWrapper){let currentSlide=0;const slides=sliderWrapper.querySelectorAll('.slide');const totalSlides=slides.length;const prevBtn=document.querySelector('.slider-nav .prev');const nextBtn=document.querySelector('.slider-nav .next');const dotsContainer=document.querySelector('.slider-dots');if(totalSlides>1){slides.forEach((_,index)=>{const dot=document.createElement('span');dot.className='slider-dot';if(index===0)dot.classList.add('active');dot.addEventListener('click',()=>goToSlide(index));dotsContainer.appendChild(dot)});const updateSlider=()=>{sliderWrapper.style.transform=`translateX(-${currentSlide*100}%)`;document.querySelectorAll('.slider-dot').forEach((dot,index)=>{dot.classList.toggle('active',index===currentSlide)})};const goToSlide=(n)=>{currentSlide=n;updateSlider()};const nextSlide=()=>{currentSlide=(currentSlide+1)%totalSlides;updateSlider()};const prevSlide=()=>{currentSlide=(currentSlide-1+totalSlides)%totalSlides;updateSlider()};if(nextBtn)nextBtn.addEventListener('click',nextSlide);if(prevBtn)prevBtn.addEventListener('click',prevSlide);setInterval(nextSlide,5000)}}
+
+// Active Navigation
+const currentPath=window.location.pathname;document.querySelectorAll('.nav-menu a').forEach(link=>{if(link.getAttribute('href')===currentPath||(currentPath==='/'&&link.getAttribute('href')==='/')){link.classList.add('active')}});
+
+// Table of Contents Generation
+const postContent=document.querySelector('.post-content');if(postContent){const headings=postContent.querySelectorAll('h2,h3');if(headings.length>3){const toc=document.createElement('div');toc.className='table-of-contents';toc.innerHTML='<h3>Table of Contents</h3><div class="toc-list"></div>';const tocList=toc.querySelector('.toc-list');headings.forEach((heading,index)=>{const id='heading-'+index;heading.id=id;const link=document.createElement('a');link.href='#'+id;link.textContent=heading.textContent;link.style.paddingLeft=heading.tagName==='H3'?'1rem':'0';tocList.appendChild(link)});postContent.insertBefore(toc,postContent.firstChild)}}
+
+// Console Art
+console.log('%c Tools Utility Blog ','color:#6366f1;font-size:24px;font-weight:bold;');console.log('%c Made with ❤️ ','color:#10b981;font-size:14px;');
+]]></script>
+
+<b:defaultmarkups>
+<b:defaultmarkup type='Common'>
+<b:includable id='blogThisShare'/>
+<b:includable id='facebookShare'/>
+<b:includable id='gmailShare'/>
+<b:includable id='twitterShare'/>
+<b:includable id='pinterestShare'/>
+</b:defaultmarkup>
+</b:defaultmarkups>
+
+</body>
+</html>
